@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tauheed Alam | Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="progress" id="progress"></div>
+    <div class="toast" id="toast" role="status"></div>
+
+    <div class="frame">
+        <header class="header">
+            <a href="#home" class="logo"><b>Tauheed</b>Alam</a>
+            <nav class="navbar">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#projects">Work</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <a href="https://github.com/" target="_blank" rel="noopener" class="gh" aria-label="GitHub"><i class="bx bxl-github"></i></a>
+            <i class="bx bx-menu" id="menu-icon"></i>
+        </header>
+
+        <section class="home" id="home">
+            <div class="home-content">
+                <p class="hello">Hello, I'm Tauheed,</p>
+                <h1 id="word" data-words="Web Developer|Problem Solver|Curious Builder">Web Developer</h1>
+                <div class="hero-actions">
+                    <a href="#contact" class="link-cta">Contact Me</a>
+                    <a href="#projects" class="link-cta ghost">View Work</a>
+                </div>
+                <div class="social-icons">
+                    <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"><i class="bx bxl-github"></i></a>
+                    <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bx bxl-linkedin"></i></a>
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bx bxl-instagram"></i></a>
+                    <a href="https://twitter.com/" target="_blank" rel="noopener" aria-label="Twitter"><i class="bx bxl-twitter"></i></a>
+                </div>
+            </div>
+            <div class="portrait-wrap">
+                <div class="portrait" id="portrait">
+                    <img src="images/profile img.png" alt="Tauheed Alam profile photo">
+                </div>
+                <span class="chip chip-a"><span class="dot"></span>Open to work</span>
+                <span class="chip chip-b"><i class="bx bx-code-alt"></i>Python &amp; Java</span>
+            </div>
+        </section>
+
+        <section class="about" id="about">
+            <h2 class="sec-title reveal">about</h2>
+            <div class="about-text reveal">
+                <p>A highly motivated graduate with a solid foundation in computer science, software
+                    development, and network systems. Skilled in programming languages such as Python and Java,
+                    with experience in database management, system analysis, and web development.</p>
+                <p>Strong problem-solving abilities, effective team collaboration skills, and a keen interest in
+                    emerging technologies such as AI, cloud computing, and cybersecurity. Eager to apply technical
+                    expertise and innovative thinking in a professional setting to contribute to impactful projects
+                    and continuous learning.</p>
+            </div>
+            <div class="skills">
+                <div class="skill reveal"><h3>Programming</h3><p>Python &amp; Java<br>Database Management<br>System Analysis</p></div>
+                <div class="skill reveal"><h3>Web</h3><p>HTML, CSS &amp; JavaScript<br>Responsive Design<br>UI/UX Design</p></div>
+                <div class="skill reveal"><h3>Interests</h3><p>AI &amp; Machine Learning<br>Cloud Computing<br>Cybersecurity</p></div>
+            </div>
+        </section>
+
+        <section class="service" id="services">
+            <h2 class="sec-title reveal">services</h2>
+            <div class="service-container">
+                <div class="service-box reveal">
+                    <i class="bx bxl-figma"></i>
+                    <h4>UI/UX Design</h4>
+                    <p>Creating visually appealing and user-friendly interfaces for websites and applications.</p>
+                </div>
+                <div class="service-box reveal">
+                    <i class="bx bx-code"></i>
+                    <h4>Web Development</h4>
+                    <p>Building responsive and interactive websites using modern technologies.</p>
+                </div>
+                <div class="service-box reveal">
+                    <i class="bx bx-code-curly"></i>
+                    <h4>Backend Development</h4>
+                    <p>Developing and maintaining server-side logic and databases for web applications.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="projects" id="projects">
+            <h2 class="sec-title reveal">work</h2>
+            <div class="projects-box">
+                <div class="project-card reveal">
+                    <div class="img-wrap"><img src="images/project1.png" alt="Personal portfolio project screenshot"></div>
+                    <h3>Personal Portfolio</h3>
+                    <p>A Personal Portfolio Project created using HTML, CSS, and JavaScript is the
+                        best way to digitally showcase your skills, projects, and experience as a
+                        web developer. It demonstrates your basic grasp as a front-end developer.</p>
+                    <a href="#" class="link-cta">Review Project</a>
+                </div>
+                <div class="project-card reveal">
+                    <div class="img-wrap"><img src="images/project2.png" alt="Flight booking system project screenshot"></div>
+                    <h3>Flight Booking System</h3>
+                    <p>A full-stack flight booking platform covering the entire passenger journey — 
+                        searching flights, selecting seats, paying, and receiving a ticket — plus an
+                        admin side to manage the whole operation.</p>
+                    <a href="#" class="link-cta">Review Project</a>
+                </div>
+                <div class="project-card reveal">
+                    <div class="img-wrap"><img src="images/project3.png" alt="AI customer support chatbot project screenshot"></div>
+                    <h3>AI Customer Support Chatbot</h3>
+                    <p>A mobile-first chat interface for an AI assistant that helps online shoppers
+                        resolve order issues without waiting for a human agent. The concept follows a
+                        common support scenario: a customer reports a delayed order, the assistant finds
+                        it, shows its status, and offers clear next steps.</p>
+                    <a href="#" class="link-cta">Review Project</a>
+                </div>
+                <div class="project-card reveal">
+                    <div class="img-wrap"><img src="images/project4.png" alt="Smart expense tracker project screenshot"></div>
+                    <h3>Smart Expense Tracker</h3>
+                    <p>A smart expense tracker that helps users log daily spending, organize it by
+                        category, and see where their money goes through clear charts and monthly
+                        summaries. Built to make budgeting simple, with automatic totals and spending
+                        insights instead of manual spreadsheets.</p>
+                    <a href="#" class="link-cta">Review Project</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <h2 class="sec-title reveal">contact</h2>
+            <form action="#" method="post" class="reveal">
+                <div class="input-group">
+                    <div class="input-box">
+                        <input type="text" name="name" placeholder="Full name" required>
+                        <input type="email" name="email" placeholder="Email" required>
+                    </div>
+                    <div class="input-box">
+                        <input type="tel" name="phone" placeholder="Phone number">
+                        <input type="text" name="subject" placeholder="Subject">
+                    </div>
+                </div>
+                <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <textarea name="message" id="message" placeholder="Your message" cols="30" rows="7" required></textarea>
+                <input type="submit" value="Send Message" class="btn">
+            </form>
+        </section>
+
+        <footer class="footer">
+            <a href="#home" class="logo"><b>Tauheed</b>Alam</a>
+            <ul class="list">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#projects">Work</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="social-icons">
+                <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"><i class="bx bxl-github"></i></a>
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bx bxl-linkedin"></i></a>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bx bxl-instagram"></i></a>
+                <a href="https://twitter.com/" target="_blank" rel="noopener" aria-label="Twitter"><i class="bx bxl-twitter"></i></a>
+            </div>
+            <p class="copyright">© 2024 Tauheed Alam. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
