@@ -31,8 +31,10 @@ section{padding:9rem 7%}
 
 /* hero */
 .home{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:4rem;min-height:84vh;padding-top:5rem}
-.hello{font-size:2rem;font-weight:500;animation:up .6s ease-out both}
-.home-content h1{font-size:8rem;font-weight:800;line-height:1.1;color:var(--blue);margin:1rem 0 3rem;min-height:18rem;letter-spacing:-.02em;animation:up .6s ease-out .08s both}
+.hello{font-size:2.2rem;font-weight:500;animation:up .6s ease-out both}
+.hello .name{color:var(--blue);font-weight:700}
+.im-a{font-size:4.4rem;font-weight:700;line-height:1.2;margin-top:1.6rem;animation:up .6s ease-out .04s both}
+.home-content h1{font-size:8rem;font-weight:800;line-height:1.1;color:var(--blue);margin:.2rem 0 3rem;min-height:18rem;letter-spacing:-.02em;animation:up .6s ease-out .08s both}
 .home-content h1.swap{animation:swap .45s ease-out}
 @keyframes swap{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
@@ -123,6 +125,7 @@ section{padding:9rem 7%}
 
 @media(max-width:991px){
   html{font-size:58%}
+  .im-a{font-size:3.4rem}
   .frame{margin:0;border-radius:0}
   .header{margin:1rem;padding:1.2rem 2rem}
   #menu-icon{display:block}
@@ -144,3 +147,7 @@ section{padding:9rem 7%}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .toast.error{background:#f2a3a3}
 .btn:disabled{opacity:.7;cursor:wait}
+
+/* dust particles layer: stays inside the dark panel and follows the viewport */
+#dust{position:sticky;top:0;display:block;width:100%;height:100vh;margin-bottom:-100vh;z-index:0;pointer-events:none}
+.frame>section,.frame>footer{position:relative;z-index:1}

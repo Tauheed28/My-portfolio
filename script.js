@@ -81,3 +81,71 @@ form.addEventListener('submit', async e => {
     sendBtn.value = original; sendBtn.disabled = false;
   }
 });
+
+// Dust particles: tiny drifting specks that glow softly and ease away from the cursor
+(function () {
+  const canvas = $('#dust');
+  if (!canvas || reduce) { if (canvas) canvas.style.display = 'none'; return; }
+  const ctx = canvas.getContext('2d');
+  let W = 0, H = 0, dpr = 1, parts = [];
+  const mouse = { x: -9999, y: -9999 };
+  const rand = (a, b) => a + Math.random() * (b - a);
+
+  function make(init) {
+    const depth = Math.random();                       // 0 = far, 1 = near
+    return {
+      x: rand(0, W), y: init ? rand(0, H) : H + 10,
+      r: .5 + depth * 1.9,
+      vx: rand(-.12, .12) * (.4 + depth),
+      vy: -rand(.08, .3) * (.4 + depth),
+      ph: rand(0, 6.283), tw: rand(.4, 1.2),
+      a: .25 + depth * .55, depth,
+      warm: Math.random() < .18
+    };
+  }
+  function resize() {
+    const r = canvas.getBoundingClientRect();
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.min(150, Math.round(W * H / (innerWidth < 700 ? 14000 : 9000)));
+    parts = Array.from({ length: n }, () => make(true));
+  }
+  addEventListener('resize', resize); resize();
+
+  addEventListener('mousemove', e => {
+    const r = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+  }, { passive: true });
+  addEventListener('mouseout', () => { mouse.x = mouse.y = -9999; });
+
+  let last = performance.now(), scrollPrev = scrollY;
+  (function frame(now) {
+    requestAnimationFrame(frame);
+    if (document.hidden) { last = now; return; }
+    const dt = Math.min((now - last) / 16.67, 3); last = now;
+    const sv = (scrollY - scrollPrev) * .25; scrollPrev = scrollY;   // scrolling makes the dust trail slightly
+    ctx.clearRect(0, 0, W, H);
+    for (const p of parts) {
+      p.ph += .01 * p.tw * dt;
+      p.x += (p.vx + Math.sin(p.ph) * .12) * dt;
+      p.y += (p.vy - sv * p.depth) * dt;
+      const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+      if (d2 < 14000) {                                  // gentle push away from the cursor
+        const d = Math.sqrt(d2) || 1, f = (1 - d / 118) * 1.6 * (.4 + p.depth);
+        p.x += dx / d * f * dt; p.y += dy / d * f * dt;
+      }
+      if (p.y < -12) Object.assign(p, make(false), { x: rand(0, W) });   // drifted off the top: respawn at the bottom
+      else if (p.x < -14) p.x = W + 12;
+      else if (p.x > W + 14) p.x = -12;
+      else if (p.y > H + 24) p.y = H + 10;
+      const tw = .65 + .35 * Math.sin(p.ph * 2.2);
+      const col = p.warm ? '255,214,170' : '190,208,226';
+      ctx.fillStyle = `rgba(${col},${p.a * tw * .16})`;           // soft halo
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 3.2, 0, 6.283); ctx.fill();
+      ctx.fillStyle = `rgba(${col},${p.a * tw})`;                 // core
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+    }
+  })(performance.now());
+})();
